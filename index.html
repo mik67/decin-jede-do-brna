@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Děčín jede do Brna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: veselý víkend s přáteli, hravý, ale uklizený
+   IDEA brněnská šalina a její jízdní řád; víkend je linka, program jsou zastávky, jízdenky se štípou
+   PICTURE noční zimní Brno (Petrov, Špilberk), červená šalina s cedulí DĚČÍN → BRNO a se světýlky na troleji
+   COLOUR šalinová červená, bílá, noční švestková, jedlová zelená pro splněno, žárovkové zlato jako drobnost
+   TYPE Archivo Black na titulky + Archivo
+   LAYOUT titulek přes celou šířku, obraz pod ním; dál tři jízdenky vedle sebe, na telefonu pod sebou */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#160b10);--ink:light-dark(#1c1114,#f7ecee);--soft:light-dark(#6b5a5e,#bfa9ae);--red:light-dark(#d7192a,#c3172a);--deep:light-dark(#a50f1f,#8a0e1c);--card:light-dark(#fff,#21121a);--line:light-dark(#ead9dc,#3a2129);--green:light-dark(#0f6b43,#3fbf83);--gold:#ffc04d;--plum:#2a0f1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Archivo,system-ui,sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--red);color:#fff}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 32px;margin-bottom:24px}
+.top h1{font-size:clamp(36px,6vw,64px);max-width:13ch}
+.top p{margin:12px 0 0;max-width:46ch;font-size:17px;color:#ffe9eb}
+.count{background:#fff;color:var(--deep);border-radius:16px;padding:14px 20px;display:flex;align-items:baseline;gap:10px;flex:none}
+.count b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(40px,6vw,56px);line-height:1}
+.count span{font-weight:600;max-width:9ch;line-height:1.2}
+.scene{border-radius:22px;overflow:hidden;background:var(--plum);box-shadow:0 0 0 6px var(--deep)}
+.scene svg{display:block;width:100%;height:auto}
+#tram{animation:arrive 1.8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes arrive{from{transform:translateX(-1100px)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){#tram{animation:none}}
+h2{font-size:clamp(30px,4vw,42px);margin-bottom:8px}
+.lead{color:var(--soft);margin:0 0 26px;max-width:62ch}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+.tix{background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.tix header{background:var(--deep);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:3px dashed #ffffff66}
+.tix header h3{font-size:26px}
+.tix header span{font-weight:600;white-space:nowrap;color:#ffd9dd}
+.tix .sub{padding:12px 20px 0;color:var(--soft);font-weight:600}
+.stops{list-style:none;margin:0;padding:10px 12px 18px;position:relative;flex:1}
+.stop{all:unset;box-sizing:border-box;display:grid;grid-template-columns:6.6em 22px minmax(0,1fr);gap:0 12px;width:100%;padding:12px 8px;border-radius:12px;cursor:pointer;position:relative}
+.stop:hover{background:color-mix(in srgb,var(--red) 7%,transparent)}
+.stop:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.stop .t{font-family:"Archivo Black",sans-serif;font-size:17px;text-align:right;white-space:nowrap;line-height:1.3;color:var(--red)}
+.stop .dot{width:22px;height:22px;border-radius:50%;border:4px solid var(--red);background:var(--card);margin-top:2px;position:relative;z-index:1;transition:background .2s}
+.stop::before{content:"";position:absolute;left:calc(8px + 6.6em + 12px + 9px);top:0;bottom:0;width:4px;background:var(--line)}
+li:first-child .stop::before{top:24px}li:last-child .stop::before{bottom:calc(100% - 24px)}
+.stop .n{font-weight:800;font-size:17px;line-height:1.3}
+.stop .d{grid-column:3;color:var(--soft);font-size:15.5px;margin-top:2px}
+.stop .ok{grid-column:3;display:none;color:var(--green);font-weight:800;font-size:14px;margin-top:4px}
+.stop.on .dot{background:var(--green);border-color:var(--green)}
+.stop.on .n{text-decoration:line-through;text-decoration-thickness:2px}
+.stop.on .ok{display:block}
+.reset{all:unset;cursor:pointer;color:var(--red);font-weight:800;margin-top:16px;display:inline-block;padding:10px 0}
+.reset:focus-visible{outline:3px solid var(--red)}
+.league{background:var(--plum);color:#fff}
+.league .lead{color:#e4c9d0}
+.lg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:start}
+.rows{display:grid;gap:14px}
+.row{background:#ffffff10;border:1px solid #ffffff22;border-radius:16px;padding:14px 18px}
+.row .h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.row .h b{font-size:17px}
+.row .h output{font-family:"Archivo Black",sans-serif;font-size:24px;color:var(--gold);white-space:nowrap}
+.row small{color:#d8bcc4;font-size:14px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:4px 0 0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--gold) var(--p,50%),#ffffff2e var(--p,50%))}
+input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:#ffffff2e}
+input[type=range]::-moz-range-progress{height:10px;border-radius:5px;background:var(--gold)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:5px solid var(--red);margin-top:-9px}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid var(--red)}
+input[type=range]:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+.podium{background:#fff;color:var(--plum);border-radius:20px;padding:22px;position:sticky;top:16px}
+.podium h3{font-size:24px;margin-bottom:14px}
+.bar{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 2.4em;gap:10px;align-items:center;margin:10px 0;font-weight:600;font-size:15px}
+.bar i{display:block;height:22px;border-radius:6px;background:#e8d6da;transition:width .3s}
+.bar.win i{background:var(--red)}
+.bar em{font-style:normal;font-weight:800;text-align:right;white-space:nowrap}
+.crown{margin-top:16px;padding-top:14px;border-top:2px dashed #e8d6da;font-weight:800;font-size:18px}
+.crown span{color:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.flip{all:unset;box-sizing:border-box;cursor:pointer;min-height:132px;border-radius:16px;padding:18px;background:var(--card);border:2px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:10px;transition:background .2s}
+.flip:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.flip b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:26px;color:var(--red);line-height:1.1}
+.flip span{color:var(--soft);font-weight:600}
+.flip.on{background:var(--red);border-color:var(--red)}
+.flip.on b{color:#fff}.flip.on span{color:#fff}
+.score{margin-top:18px;font-weight:800}
+footer{background:var(--red);color:#fff;text-align:center;font-weight:600}
+footer p{margin:0}
+@media(max-width:960px){.days{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.lg{grid-template-columns:minmax(0,1fr)}.podium{position:static}}
+@media(max-width:600px){</style>
+</head>
+<body>
+
+<section class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Děčín jede do Brna</h1>
+        <p>Jízdní řád na adventní víkend 11.–13. prosince. Projetou zastávku si štípněte klepnutím.</p>
+      </div>
+      <div class="count" aria-live="polite"><b id="cd">–</b><span id="cdl">dní do příjezdu</span></div>
+    </div>
+    <div class="scene" role="img" aria-label="Červená brněnská šalina s cedulí Děčín Brno projíždí zasněženým večerním Brnem pod Petrovem a Špilberkem">
+      <svg viewBox="0 0 1000 360" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d0a13"/><stop offset="1" stop-color="#5a1628"/></linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a6"/><stop offset="1" stop-color="#ffb347"/></linearGradient>
+          <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ee2b3c"/><stop offset="1" stop-color="#c3172a"/></linearGradient>
+          <g id="head"><circle r="15" fill="#2a0f1a"/><path d="M-24 26 Q0 0 24 26Z" fill="#2a0f1a"/></g>
+          <g id="win"><rect width="74" height="62" rx="9" fill="url(#glass)"/><rect width="74" height="12" rx="6" fill="#fff6dd" opacity=".55"/></g>
+        </defs>
+        <rect width="1000" height="360" fill="url(#sky)"/>
+        <g id="snow" fill="#fff"></g>
+        <path d="M0 250 L60 250 L110 205 L170 198 L180 180 L200 180 L205 168 L215 168 L222 180 L300 182 L330 205 L380 210 L420 250 Z" fill="#43142a"/>
+        <path d="M560 250 L560 200 L610 200 L615 120 L622 70 L629 120 L640 120 L640 150 L676 150 L676 120 L683 66 L690 120 L695 200 L760 200 L800 230 L1000 236 L1000 260 L560 260Z" fill="#43142a"/>
+        <circle cx="880" cy="70" r="26" fill="#ffe9c2" opacity=".9"/>
+        <rect y="282" width="1000" height="78" fill="#f4ecee"/>
+        <rect y="282" width="1000" height="6" fill="#dccdd1"/>
+        <line x1="0" y1="34" x2="1000" y2="34" stroke="#1a070f" stroke-width="3"/>
+        <g id="bulbs"></g>
+        <g id="tram">
+          <path d="M486 96 L462 64 L520 38 M514 96 L538 64 L480 38" stroke="#1a070f" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <rect x="452" y="36" width="96" height="6" rx="3" fill="#1a070f"/>
+          <rect x="150" y="96" width="700" height="186" rx="34" fill="url(#body)"/>
+          <rect x="150" y="96" width="700" height="14" rx="7" fill="#ff5a68" opacity=".55"/>
+          <rect x="150" y="242" width="700" height="40" rx="0" fill="#a50f1f"/>
+          <path d="M150 242 h700 v6 a34 34 0 0 1 -34 34 h-632 a34 34 0 0 1 -34 -34Z" fill="#8a0e1c"/>
+          <rect x="150" y="214" width="700" height="10" fill="#fff4f0"/>
+          <rect x="370" y="104" width="260" height="30" rx="5" fill="#140709"/>
+          <text x="500" y="125" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="17" fill="#ffb347" letter-spacing="1">11 DĚČÍN → BRNO</text>
+          <use href="#win" x="186" y="144"/><use href="#win" x="276" y="144"/>
+          <rect x="370" y="142" width="50" height="128" rx="6" fill="#8a0e1c"/><rect x="377" y="150" width="36" height="58" rx="5" fill="url(#glass)"/>
+          <use href="#win" x="436" y="144"/><use href="#win" x="526" y="144"/>
+          <rect x="616" y="142" width="50" height="128" rx="6" fill="#8a0e1c"/><rect x="623" y="150" width="36" height="58" rx="5" fill="url(#glass)"/>
+          <use href="#win" x="682" y="144"/>
+          <path d="M774 144 h44 a24 24 0 0 1 24 24 v38 h-68Z" fill="url(#glass)"/>
+          <use href="#head" x="223" y="178"/><use href="#head" x="313" y="180"/><use href="#head" x="473" y="178"/><use href="#head" x="563" y="179"/><use href="#head" x="719" y="180"/>
+          <path d="M299 166 L315 146 L327 166Z" fill="#d7192a"/><circle cx="315" cy="148" r="5" fill="#fff"/><rect x="298" y="161" width="30" height="7" rx="3.5" fill="#fff"/>
+          <path d="M546 167 q17 -14 34 0" stroke="#ffc04d" stroke-width="6" fill="none"/>
+          <circle cx="830" cy="232" r="9" fill="#fff6c9"/>
+          <g fill="#140709"><circle cx="230" cy="284" r="17"/><circle cx="280" cy="284" r="17"/><circle cx="720" cy="284" r="17"/><circle cx="770" cy="284" r="17"/></g>
+          <g fill="#5e4a50"><circle cx="230" cy="284" r="6"/><circle cx="280" cy="284" r="6"/><circle cx="720" cy="284" r="6"/><circle cx="770" cy="284" r="6"/></g>
+        </g>
+        <rect y="298" width="1000" height="5" fill="#9c8a8f"/>
+        <rect y="314" width="1000" height="5" fill="#9c8a8f"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="plan">
+  <div class="wrap">
+    <h2>Jízdní řád</h2>
+    <p class="lead">Tři jízdenky, jedna linka. Improvizace povolena jen v množství svařáku.</p>
+    <div class="days" id="days"></div>
+    <button class="reset" id="reset" type="button">Vrátit všechny jízdenky</button>
+  </div>
+</section>
+
+<section class="band league" id="liga">
+  <div class="wrap lg">
+    <div>
+      <h2>Svařáková liga</h2>
+      <p class="lead">Na každém náměstí jeden hrnek a jedna známka od 1 do 10. Vítěz se vyhlásí v neděli u snídaně.</p>
+      <div class="rows" id="rows"></div>
+    </div>
+    <aside class="podium" aria-live="polite">
+      <h3>Průběžné pořadí</h3>
+      <div id="bars"></div>
+      <div class="crown" id="crown"></div>
+    </aside>
+  </div>
+</section>
+
+<section class="band" id="hantec">
+  <div class="wrap">
+    <h2>Rychlokurz hantecu</h2>
+    <p class="lead">Páteční test. Klepněte na slovo a uvidíte, co znamená. Kdo jich víc než polovinu neuhodne, myje nádobí.</p>
+    <div class="cards" id="cards"></div>
+    <p class="score" id="score"></p>
+  </div>
+</section>
+
+
+<footer class="band"><p>Linka 11 Děčín → Brno. Zpáteční jízdenka platí kdykoliv znovu.</p></footer>
+
+<script>
+{
+const DAYS=[
+ {k:'p',day:'Pátek',date:'11. 12.',sub:'Vylodění',stops:[
+  ['odpoledne','Příjezd z Děčína','Svařák nebo pivo hned u dveří. Kufry počkají.'],
+  ['večer','Kurz hantecu','Rychlokurz, ať se zítra ve štatlu neztratí. Test je níže na stránce.'],
+  ['pozdě','Pokec','Do „ještě jednu a jdem spát“. Tedy zhruba do dvou.']]},
+ {k:'s',day:'Sobota',date:'12. 12.',sub:'Hlavní mise',stops:[
+  ['ráno','Vyspávání','Žádný budík. Kdo vstane první, vaří kafe.'],
+  ['12:00','Oběd doma','Ať do té zimy jdou v plné polní.'],
+  ['14:30','Vodojemy Žlutý kopec','Brněnská Morie pod trávníkem. Kdo tam zazpívá koledu, má u večeře první rundu zdarma.'],
+  ['17:00','Večeře','Stůl zamluvený předem, je třetí adventní sobota.'],
+  ['19:00','Vánoční trhy','Zelňák, Svoboďák, Moravák. Na každém náměstí známka do svařákové ligy.']]},
+ {k:'n',day:'Neděle',date:'13. 12.',sub:'Měkké přistání',stops:[
+  ['10:00','Pozdní snídaně','A slavnostní vyhlášení vítěze svařákové ligy.'],
+  ['poledne','Procházka','Ať se dá doma říct, že se taky sportovalo. Třeba k Priglu.'],
+  ['odpoledne','Loučení','Krabička cukroví na cestu, ať na Brno nezapomenou.']]}
+];
+const STALLS=[['Zelný trh','u kašny Parnas'],['Náměstí Svobody','pod orlojem'],['Moravské náměstí','u kluziště'],['Dominikánské náměstí','ten klidnější']];
+const WORDS=[['šalina','tramvaj'],['štatl','město, centrum'],['hokna','práce'],['love','peníze'],['zoncna','slunce'],['čurina','legrace'],['prigl','Brněnská přehrada'],['škopek','pivo']];
+const store={get(k,d){try{const v=localStorage.getItem('decin-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('decin-'+k,JSON.stringify(v))}catch(e){}}};
+let done=store.get('done',{}),score=store.get('score',[5,5,5,5]),seen=store.get('seen',{});
+const $=id=>document.getElementById(id);
+
+const daysEl=$('days');
+const renderDays=()=>{daysEl.innerHTML=DAYS.map(d=>`<article class="tix"><header><h3>${d.day}</h3><span>${d.date}</span></header><div class="sub">${d.sub}</div><ol class="stops">${d.stops.map((s,i)=>{const id=d.k+i,on=done[id];return `<li><button class="stop${on?' on':''}" type="button" data-id="${id}" aria-pressed="${on?'true':'false'}"><span class="t">${s[0]}</span><span class="dot"></span><span class="n">${s[1]}</span><span class="d">${s[2]}</span><span class="ok">Štípnuto</span></button></li>`}).join('')}</ol></article>`).join('')};
+renderDays();
+daysEl.addEventListener('click',e=>{const b=e.target.closest('.stop');if(!b)return;const id=b.dataset.id;done[id]=!done[id];store.set('done',done);b.classList.toggle('on',!!done[id]);b.setAttribute('aria-pressed',done[id]?'true':'false')});
+$('reset').addEventListener('click',()=>{done={};store.set('done',done);renderDays()});
+
+const rowsEl=$('rows');
+rowsEl.innerHTML=STALLS.map((s,i)=>`<div class="row"><div class="h"><label for="r${i}"><b>${s[0]}</b> <small>${s[1]}</small></label><output id="o${i}" for="r${i}"></output></div><input type="range" id="r${i}" min="1" max="10" step="1" value="${score[i]}"></div>`).join('');
+const renderLeague=()=>{
+  STALLS.forEach((s,i)=>{$('o'+i).textContent=score[i]+'/10';$('r'+i).style.setProperty('--p',((score[i]-1)/9*100)+'%')});
+  const order=STALLS.map((s,i)=>({n:s[0],v:score[i]})).sort((a,b)=>b.v-a.v);
+  const top=order[0].v,tied=order.filter(o=>o.v===top);
+  $('bars').innerHTML=order.map(o=>`<div class="bar${o.v===top?' win':''}"><span>${o.n}</span><i style="width:${o.v*10}%"></i><em>${o.v}</em></div>`).join('');
+  $('crown').innerHTML=tied.length>1?'Zatím remíza. Bude potřeba ještě jeden hrnek.':`Vede <span>${tied[0].n}</span>`;
+};
+rowsEl.addEventListener('input',e=>{const i=+e.target.id.slice(1);score[i]=+e.target.value;store.set('score',score);renderLeague()});
+renderLeague();
+
+const cardsEl=$('cards');
+const renderCards=()=>{cardsEl.innerHTML=WORDS.map((w,i)=>`<button class="flip${seen[i]?' on':''}" type="button" data-i="${i}" aria-pressed="${seen[i]?'true':'false'}"><b>${w[0]}</b><span>${seen[i]?w[1]:'Co to je?'}</span></button>`).join('');const n=Object.values(seen).filter(Boolean).length;$('score').textContent=n?`Odkryto ${n} z ${WORDS.length}. Klepnutím slovo zase schováte.`:'Zkuste nejdřív hádat nahlas, pak klepněte.'};
+cardsEl.addEventListener('click',e=>{const b=e.target.closest('.flip');if(!b)return;const i=b.dataset.i;seen[i]=!seen[i];store.set('seen',seen);renderCards();cardsEl.querySelector(`[data-i="${i}"]`).focus()});
+renderCards();
+
+const arrive=new Date(2026,11,11,15,0),leave=new Date(2026,11,13,18,0),now=new Date();
+const days=Math.ceil((new Date(2026,11,11)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+if(now<arrive){$('cd').textContent=days<=0?'dnes':days;$('cdl').textContent=days<=0?'přijíždějí':days===1?'den do příjezdu':days<5?'dny do příjezdu':'dní do příjezdu'}
+else if(now<leave){$('cd').textContent='Jsou';$('cdl').textContent='tady!'}
+else{$('cd').textContent='Bylo';$('cdl').textContent='to super'}
+
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+$('snow').innerHTML=Array.from({length:70},()=>`<circle cx="${(rnd()*1000).toFixed(0)}" cy="${(rnd()*270).toFixed(0)}" r="${(1+rnd()*2.4).toFixed(1)}" opacity="${(.35+rnd()*.6).toFixed(2)}"/>`).join('');
+const cols=['#ffc04d','#fff4d6','#3fbf83','#ff6b78'];
+$('bulbs').innerHTML=Array.from({length:26},(_,i)=>{const x=20+i*38,y=34+10+Math.sin(i*1.3)*4;return `<line x1="${x}" y1="34" x2="${x}" y2="${y-5}" stroke="#1a070f" stroke-width="2"/><circle cx="${x}" cy="${y}" r="6" fill="${cols[i%4]}"/>`}).join('');
+}
+</script>
+</body>
+</html>
